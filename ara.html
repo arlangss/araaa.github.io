@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Untuk Ara 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#1e1e2f,#302b63,#24243e,#0f0c29);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    max-width:480px;
+    padding:40px;
+    background:rgba(255,255,255,0.05);
+    border-radius:30px;
+    backdrop-filter: blur(25px);
+    box-shadow:0 0 60px rgba(255,255,255,0.1);
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+    font-size:22px;
+    margin-bottom:25px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+    background:white;
+    color:#302b63;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px white;
+}
+
+#pesan{
+    margin-top:25px;
+    font-size:17px;
+    min-height:120px;
+    white-space:pre-line;
+    line-height:1.6;
+}
+
+#akhir{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+    transition:2s;
+    text-align:center;
+}
+
+#akhir h2{
+    font-size:26px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #fff;}
+    to{ text-shadow:0 0 30px #ff4e8a;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Sesuatu kecil... tapi mungkin berarti 🤍</h1>
+    <button onclick="mulai()">Buka</button>
+    <div id="pesan"></div>
+</div>
+
+<div id="akhir">
+    <h2 id="teksAkhir"></h2>
+</div>
+
+<audio id="musik" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b7b3e.mp3?filename=romantic-background-11217.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let teks = `Hai Ara 🤍
+
+makasihhh yahhh sudaaa mau chatann samaa akuu...
+
+makasihh jugaa deh buatt semuanyaa
+
+akuu cumann mau mintaa maaff aja kalo sifat aku kayak gini
+
+maafff yahh hehehe
+
+sehattt sehatt teruss dehh buatt kamuu
+
+hemm
+
+tapii kaloo kamuu mau pergii gapapa
+
+Tapi kalau kamu tanya...
+
+Aku seneng banget
+bisa sedeket ini sama kamu. ✨`;
+
+let i = 0;
+
+function mulai(){
+    document.querySelector("button").style.display="none";
+    document.getElementById("musik").play();
+    ketik();
+}
+
+function ketik(){
+    if(i < teks.length){
+        document.getElementById("pesan").innerHTML += teks.charAt(i);
+        i++;
+        setTimeout(ketik,40);
+    }else{
+        setTimeout(()=>{
+            document.getElementById("akhir").style.opacity="1";
+            document.getElementById("akhir").style.pointerEvents="auto";
+            document.getElementById("teksAkhir").innerHTML=
+            "INGETTT YAHH KALOO UDAH PUNYA CWOO BILANGG\nNANTII AKUU SADARR DIRII KOKK 🤍";
+        },2000);
+    }
+}
+</script>
+
+</body>
+</html>
